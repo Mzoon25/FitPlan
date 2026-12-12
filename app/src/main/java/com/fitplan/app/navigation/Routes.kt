@@ -25,7 +25,7 @@ fun NavHostController.navigateToPlan(date: String) = navigate("plan/$date") {
     launchSingleTop = true
 }
 
-fun NavHostController.navigateToTimer(planItemId: Int) = navigate("timer/$planItemId") {
+fun NavHostController.navigateToTimer(planItemId: Long) = navigate("timer/$planItemId") {
     launchSingleTop = true
 }
 

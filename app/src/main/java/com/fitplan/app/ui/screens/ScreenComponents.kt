@@ -9,7 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
+import com.fitplan.app.R
+import com.fitplan.app.ui.PlanItem
 
 @Composable
 internal fun ScreenContent(content: @Composable ColumnScope.() -> Unit) {
@@ -32,8 +37,13 @@ internal fun Panel(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-internal fun ProgressRing(fraction: Float, label: String, detail: String) {
-    Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
+internal fun ProgressRing(fraction: Float, label: String, detail: String, description: String) {
+    Box(
+        Modifier.fillMaxWidth().padding(vertical = 8.dp).clearAndSetSemantics {
+            contentDescription = description
+        },
+        contentAlignment = Alignment.Center
+    ) {
         CircularProgressIndicator(
             progress = { fraction.coerceIn(0f, 1f) },
             modifier = Modifier.size(150.dp),
@@ -55,6 +65,15 @@ internal fun PrimaryAction(label: String, onClick: () -> Unit, enabled: Boolean 
 @Composable
 internal fun SecondaryAction(label: String, onClick: () -> Unit) {
     OutlinedButton(onClick, Modifier.fillMaxWidth()) { Text(label) }
+}
+
+@Composable
+internal fun PlanItem.activityLabel(): String = when (activityCode) {
+    "BRISK_WALK" -> stringResource(R.string.ui_activity_brisk_walk)
+    "JOG" -> stringResource(R.string.ui_activity_jog)
+    "STAIR_CLIMB" -> stringResource(R.string.ui_activity_stair_climb)
+    "CARDIO_CIRCUIT" -> stringResource(R.string.ui_activity_cardio_circuit)
+    else -> name
 }
 
 internal fun formatTime(seconds: Int): String =
